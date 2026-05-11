@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lovely Professional University - Shaping Future Leaders</title>
+    <style>
+        /* ==========================================
+           CSS Variables for Easy Customization
+           ========================================== */
+        :root {
+            --primary-orange: #FF7F00;
+            --dark-orange: #E67E00;
+            --light-orange: #FFB84D;
+            --white: #FFFFFF;
+            --dark-gray: #2C3E50;
+            --light-gray: #ECF0F1;
+            --text-color: #333333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* ==========================================
+           Global Styles
+           ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+        }
+
+        /* ==========================================
+           Header & Navigation
+           ========================================== */
+        header {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--dark-orange) 100%);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--white);
+            color: var(--primary-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        /* Navigation Menu */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--light-orange);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--light-orange);
+        }
+
+        /* Hamburger Menu for Mobile */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--white);
+            transition: var(--transition);
+        }
+
+        /* ==========================================
+           Sections Styling
+           ========================================== */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            color: var(--primary-orange);
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ==========================================
+           Home Section
+           ========================================== */
+        #home {
+            background: linear-gradient(135deg, rgba(255, 127, 0, 0.1) 0%, rgba(255, 184, 77, 0.1) 100%);
+            text-align: center;
+        }
+
+        .home-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .home-text h1 {
+            font-size: 3rem;
+            color: var(--primary-orange);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .home-text p {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .banner-image {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--dark-orange) 100%);
+            height: 350px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 4rem;
+            box-shadow: var(--shadow);
+        }
+
+        /* ==========================================
+           Buttons
+           ========================================== */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-orange);
+            color: var(--white);
+            padding: 0.8rem 1.8rem;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            background-color: var(--dark-orange);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(255, 127, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--primary-orange);
+            border: 2px solid var(--primary-orange);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-orange);
+            color: var(--white);
+        }
+
+        /* ==========================================
+           About Section
+           ========================================== */
+        #about {
+            background-color: var(--white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, var(--light-orange) 0%, var(--primary-orange) 100%);
+            height: 350px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .about-text h3 {
+            color: var(--primary-orange);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.2rem;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .about-features {
+            margin-top: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+
+        .feature-icon {
+            color: var(--primary-orange);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .feature-text h4 {
+            color: var(--primary-orange);
+            margin-bottom: 0.3rem;
+        }
+
+        /* ==========================================
+           Courses Section
+           ========================================== */
+        #courses {
+            background-color: var(--light-gray);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .course-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 5px solid var(--primary-orange);
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(255, 127, 0, 0.2);
+        }
+
+        .course-header {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--dark-orange) 100%);
+            color: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .course-header h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .course-duration {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-content p {
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .course-highlights {
+            background-color: var(--light-gray);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .course-highlights ul {
+            margin-left: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .course-highlights li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* ==========================================
+           Contact Section
+           ========================================== */
+        #contact {
+            background-color: var(--white);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, rgba(255, 127, 0, 0.1) 0%, rgba(255, 184, 77, 0.1) 100%);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary-orange);
+        }
+
+        .contact-info h3 {
+            color: var(--primary-orange);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .info-item {
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .info-icon {
+            color: var(--primary-orange);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .info-text h4 {
+            color: var(--primary-orange);
+            margin-bottom: 0.3rem;
+        }
+
+        .info-text p {
+            color: var(--text-color);
+            font-size: 0.95rem;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background-color: var(--light-gray);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-orange);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--light-orange);
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 5px rgba(255, 127, 0, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-error {
+            color: #E74C3C;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .form-error.show {
+            display: block;
+        }
+
+        .form-group.error input,
+        .form-group.error textarea {
+            border-color: #E74C3C;
+            background-color: rgba(231, 76, 60, 0.05);
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .success-message {
+            background-color: #27AE60;
+            color: var(--white);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        /* ==========================================
+           Footer
+           ========================================== */
+        footer {
+            background: linear-gradient(135deg, var(--dark-gray) 0%, #1A252F 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--light-orange);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        /* ==========================================
+           Welcome Modal
+           ========================================== */
+        .welcome-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 2000;
+            text-align: center;
+            max-width: 400px;
+            animation: popIn 0.3s ease;
+        }
+
+        .welcome-modal.show {
+            display: block;
+        }
+
+        .welcome-modal h2 {
+            color: var(--primary-orange);
+            margin-bottom: 1rem;
+        }
+
+        .welcome-modal p {
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+        }
+
+        .modal-overlay.show {
+            display: block;
+        }
+
+        /* ==========================================
+           Animations
+           ========================================== */
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                transform: translate(-50%, -50%) scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* ==========================================
+           Responsive Design (Tablets)
+           ========================================== */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            nav {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: var(--primary-orange);
+                flex-direction: column;
+                max-height: 0;
+                overflow: hidden;
+                transition: var(--transition);
+                z-index: 999;
+            }
+
+            nav.active {
+                max-height: 300px;
+                padding: 1rem 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            nav li {
+                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            }
+
+            nav a {
+                display: block;
+                padding: 1rem 2rem;
+            }
+
+            nav a::after {
+                display: none;
+            }
+
+            .home-content,
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .home-text h1 {
+                font-size: 2rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .banner-image,
+            .about-image {
+                height: 250px;
+                font-size: 3rem;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==========================================
+           Responsive Design (Mobile)
+           ========================================== */
+        @media (max-width: 480px) {
+            .header-container {
+                padding: 0 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .logo-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .home-text h1 {
+                font-size: 1.5rem;
+            }
+
+            .home-text p {
+                font-size: 1rem;
+            }
+
+            .banner-image,
+            .about-image {
+                height: 200px;
+                font-size: 2.5rem;
+            }
+
+            .about-text h3 {
+                font-size: 1.3rem;
+            }
+
+            .contact-info,
+            .contact-form {
+                padding: 1.5rem;
+            }
+
+            .welcome-modal {
+                max-width: 90%;
+                padding: 1.5rem;
+            }
+
+            .feature-item,
+            .info-item {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ==========================================
+         HEADER & NAVIGATION
+         ========================================== -->
+    <header>
+        <div class="header-container">
+            <!-- Logo Section -->
+            <a href="#home" class="logo">
+                <div class="logo-icon">LP</div>
+                <span>Lovely Professional University</span>
+            </a>
+
+            <!-- Hamburger Menu for Mobile -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav id="nav-menu">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         HOME SECTION
+         ========================================== -->
+    <section id="home">
+        <div class="home-content">
+            <!-- Home Text Content -->
+            <div class="home-text">
+                <h1>Welcome to Lovely Professional University</h1>
+                <p>Shaping Future Leaders Through Quality Education</p>
+                <p>
+                    Join thousands of students who have transformed their lives through our 
+                    world-class education and industry-focused programs.
+                </p>
+                <!-- Interactive Welcome Button -->
+                <button class="btn" id="welcome-btn">Get Started Today</button>
+            </div>
+
+            <!-- Banner Image Placeholder -->
+            <div class="banner-image">
+                🎓
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         ABOUT SECTION
+         ========================================== -->
+    <section id="about">
+        <h2>About Our University</h2>
+        <div class="about-content">
+            <!-- About Image Placeholder -->
+            <div class="about-image">
+                🏫
+            </div>
+
+            <!-- About Text Content -->
+            <div class="about-text">
+                <h3>Excellence in Education</h3>
+                <p>
+                    Lovely Professional University is committed to providing 
+                    world-class education with a focus on practical learning and 
+                    industry relevance. Our faculty members are experts in their fields 
+                    with years of experience in both academia and industry.
+                </p>
+                <p>
+                    We believe in fostering a culture of innovation, creativity, and 
+                    entrepreneurship among our students. Our state-of-the-art infrastructure 
+                    and resources ensure that every student gets the best learning experience.
+                </p>
+
+                <!-- Features List -->
+                <div class="about-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div class="feature-text">
+                            <h4>Expert Faculty</h4>
+                            <p>Experienced professionals teaching with real-world insights</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div class="feature-text">
+                            <h4>Modern Infrastructure</h4>
+                            <p>Latest technology and learning resources available 24/7</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div class="feature-text">
+                            <h4>Career Support</h4>
+                            <p>Dedicated placement assistance and industry partnerships</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         COURSES SECTION
+         ========================================== -->
+    <section id="courses">
+        <h2>Our Popular Courses</h2>
+        
+        <!-- Courses Grid -->
+        <div class="courses-grid">
+            <!-- Course 1: Computer Science -->
+            <div class="course-card">
+                <div class="course-header">
+                    <h3>💻 Computer Science</h3>
+                    <p class="course-duration">4 Years | Bachelor's Degree</p>
+                </div>
+                <div class="course-content">
+                    <p>Master the fundamentals and advanced concepts of computer science with hands-on programming experience.</p>
+                    <div class="course-highlights">
+                        <ul>
+                            <li>Data Structures & Algorithms</li>
+                            <li>Web Development</li>
+                            <li>Artificial Intelligence</li>
+                            <li>Database Management</li>
+                        </ul>
+                    </div>
+                    <button class="btn">Learn More</button>
+                </div>
+            </div>
+
+            <!-- Course 2: Business Administration -->
+            <div class="course-card">
+                <div class="course-header">
+                    <h3>💼 Business Administration</h3>
+                    <p class="course-duration">3 Years | Bachelor's Degree</p>
+                </div>
+                <div class="course-content">
+                    <p>Develop business acumen and leadership skills with practical management and entrepreneurship focus.</p>
+                    <div class="course-highlights">
+                        <ul>
+                            <li>Business Strategy</li>
+                            <li>Financial Management</li>
+                            <li>Marketing & Sales</li>
+                            <li>Entrepreneurship</li>
+                        </ul>
+                    </div>
+                    <button class="btn">Learn More</button>
+                </div>
+            </div>
+
+            <!-- Course 3: Engineering -->
+            <div class="course-card">
+                <div class="course-header">
+                    <h3>⚙️ Engineering</h3>
+                    <p class="course-duration">4 Years | Bachelor's Degree</p>
+                </div>
+                <div class="course-content">
+                    <p>Build a strong foundation in engineering principles with practical laboratory and project-based learning.</p>
+                    <div class="course-highlights">
+                        <ul>
+                            <li>Mechanical Engineering</li>
+                            <li>Electrical Systems</li>
+                            <li>Civil Infrastructure</li>
+                            <li>Robotics & Automation</li>
+                        </ul>
+                    </div>
+                    <button class="btn">Learn More</button>
+                </div>
+            </div>
+
+            <!-- Course 4: Information Technology -->
+            <div class="course-card">
+                <div class="course-header">
+                    <h3>📱 Information Technology</h3>
+                    <p class="course-duration">4 Years | Bachelor's Degree</p>
+                </div>
+                <div class="course-content">
+                    <p>Explore the latest IT technologies and develop skills in cloud computing, cybersecurity, and software development.</p>
+                    <div class="course-highlights">
+                        <ul>
+                            <li>Cloud Computing</li>
+                            <li>Cybersecurity</li>
+                            <li>Network Administration</li>
+                            <li>IoT & Cloud Services</li>
+                        </ul>
+                    </div>
+                    <button class="btn">Learn More</button>
+                </div>
+            </div>
+
+            <!-- Course 5: Commerce & Finance -->
+            <div class="course-card">
+                <div class="course-header">
+                    <h3>💰 Commerce & Finance</h3>
+                    <p class="course-duration">3 Years | Bachelor's Degree</p>
+                </div>
+                <div class="course-content">
+                    <p>Specialize in financial management, investment strategies, and corporate finance with industry experts.</p>
+                    <div class="course-highlights">
+                        <ul>
+                            <li>Financial Analysis</li>
+                            <li>Investment Banking</li>
+                            <li>Accounting & Audit</li>
+                            <li>Stock Market & Trading</li>
+                        </ul>
+                    </div>
+                    <button class="btn">Learn More</button>
+                </div>
+            </div>
+
+            <!-- Course 6: Design & Media -->
+            <div class="course-card">
+                <div class="course-header">
+                    <h3>🎨 Design & Media</h3>
+                    <p class="course-duration">3 Years | Bachelor's Degree</p>
+                </div>
+                <div class="course-content">
+                    <p>Develop creative skills in digital design, multimedia production, and creative storytelling.</p>
+                    <div class="course-highlights">
+                        <ul>
+                            <li>Graphic Design</li>
+                            <li>Video Production</li>
+                            <li>UX/UI Design</li>
+                            <li>Animation & VFX</li>
+                        </ul>
+                    </div>
+                    <button class="btn">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CONTACT SECTION
+         ========================================== -->
+    <section id="contact">
+        <h2>Get In Touch With Us</h2>
+
+        <div class="contact-container">
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+
+                <!-- Address -->
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div class="info-text">
+                        <h4>Our Address</h4>
+                        <p>Phagwara, Punjab, India<br>Lovely Professional University Campus</p>
+                    </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="info-item">
+                    <div class="info-icon">📞</div>
+                    <div class="info-text">
+                        <h4>Phone Number</h4>
+                        <p>+91-1800-500-515<br>Available 9 AM - 6 PM IST</p>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="info-item">
+                    <div class="info-icon">✉️</div>
+                    <div class="info-text">
+                        <h4>Email Address</h4>
+                        <p>admissions@lpu.in<br>info@lpu.co.in</p>
+                    </div>
+                </div>
+
+                <!-- Office Hours -->
+                <div class="info-item">
+                    <div class="info-icon">🕐</div>
+                    <div class="info-text">
+                        <h4>Office Hours</h4>
+                        <p>Monday - Friday: 9 AM - 6 PM<br>Saturday: 10 AM - 4 PM</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <form class="contact-form" id="contact-form">
+                <!-- Success Message -->
+                <div class="success-message" id="success-message">
+                    ✓ Thank you! Your message has been sent successfully. We will contact you soon.
+                </div>
+
+                <!-- Name Field -->
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        name="name" 
+                        placeholder="Enter your full name"
+                        required
+                    >
+                    <div class="form-error" id="name-error"></div>
+                </div>
+
+                <!-- Email Field -->
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="Enter your email address"
+                        required
+                    >
+                    <div class="form-error" id="email-error"></div>
+                </div>
+
+                <!-- Message Field -->
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea 
+                        id="message" 
+                        name="message" 
+                        placeholder="Type your message here..."
+                        required
+                    ></textarea>
+                    <div class="form-error" id="message-error"></div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         WELCOME MODAL (for Interactive Feature)
+         ========================================== -->
+    <div class="modal-overlay" id="modal-overlay"></div>
+    <div class="welcome-modal" id="welcome-modal">
+        <h2>🎉 Welcome to Lovely Professional University!</h2>
+        <p>
+            We're excited to have you here. Join our community of passionate learners 
+            and start your journey towards excellence!
+        </p>
+        <button class="btn" onclick="closeWelcomeModal()">Close</button>
+    </div>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer>
+        <p>&copy; 2026 Lovely Professional University. All rights reserved.</p>
+        <p>Building Leaders for Tomorrow | Excellence in Education</p>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#courses">Courses</a>
+            <a href="#contact">Contact</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT - Interactive Features
+         ========================================== -->
+    <script>
+        // ==========================================
+        // 1. Mobile Menu Toggle
+        // ==========================================
+        /* This function handles the hamburger menu toggle for mobile devices */
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when a link is clicked
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // ==========================================
+        // 2. Welcome Button - Show Modal
+        // ==========================================
+        /* This function shows the welcome modal when the button is clicked */
+        const welcomeBtn = document.getElementById('welcome-btn');
+        const welcomeModal = document.getElementById('welcome-modal');
+        const modalOverlay = document.getElementById('modal-overlay');
+
+        welcomeBtn.addEventListener('click', function() {
+            welcomeModal.classList.add('show');
+            modalOverlay.classList.add('show');
+        });
+
+        // ==========================================
+        // 3. Close Welcome Modal
+        // ==========================================
+        /* This function closes the welcome modal */
+        function closeWelcomeModal() {
+            welcomeModal.classList.remove('show');
+            modalOverlay.classList.remove('show');
+        }
+
+        // Close modal when clicking on overlay
+        modalOverlay.addEventListener('click', closeWelcomeModal);
+
+        // ==========================================
+        // 4. Form Validation & Submission
+        // ==========================================
+        /* This section handles form validation and submission */
+        const contactForm = document.getElementById('contact-form');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const messageInput = document.getElementById('message');
+        const successMessage = document.getElementById('success-message');
+
+        // Form validation function
+        function validateForm() {
+            let isValid = true;
+
+            // Clear previous error messages
+            clearErrors();
+
+            // Validate name field
+            if (nameInput.value.trim() === '') {
+                showError('name', 'Please enter your full name');
+                isValid = false;
+            }
+
+            // Validate email field
+            if (emailInput.value.trim() === '') {
+                showError('email', 'Please enter your email address');
+                isValid = false;
+            } else if (!isValidEmail(emailInput.value)) {
+                showError('email', 'Please enter a valid email address');
+                isValid = false;
+            }
+
+            // Validate message field
+            if (messageInput.value.trim() === '') {
+                showError('message', 'Please enter your message');
+                isValid = false;
+            } else if (messageInput.value.trim().length < 10) {
+                showError('message', 'Message must be at least 10 characters long');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        // Email validation helper function
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Show error message and style the input field
+        function showError(fieldId, errorMessage) {
+            const errorElement = document.getElementById(fieldId + '-error');
+            const formGroup = errorElement.parentElement;
+            
+            errorElement.textContent = errorMessage;
+            errorElement.classList.add('show');
+            formGroup.classList.add('error');
+        }
+
+        // Clear all error messages
+        function clearErrors() {
+            const errorElements = document.querySelectorAll('.form-error');
+            const formGroups = document.querySelectorAll('.form-group');
+
+            errorElements.forEach(error => {
+                error.classList.remove('show');
+                error.textContent = '';
+            });
+
+            formGroups.forEach(group => {
+                group.classList.remove('error');
+            });
+
+            successMessage.classList.remove('show');
+        }
+
+        // Form submission handler
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent default form submission
+
+            // Validate form before submission
+            if (validateForm()) {
+                // Show success message
+                successMessage.classList.add('show');
+
+                // Clear form fields
+                contactForm.reset();
+
+                // Hide success message after 5 seconds
+                setTimeout(function() {
+                    successMessage.classList.remove('show');
+                }, 5000);
+
+                // Log success (in real application, this would send data to server)
+                console.log('Form submitted successfully!');
+                console.log({
+                    name: nameInput.value,
+                    email: emailInput.value,
+                    message: messageInput.value
+                });
+            }
+        });
+
+        // ==========================================
+        // 5. Clear errors on input focus
+        // ==========================================
+        /* This section clears error styling when user starts typing */
+        [nameInput, emailInput, messageInput].forEach(input => {
+            input.addEventListener('focus', function() {
+                const formGroup = this.parentElement;
+                formGroup.classList.remove('error');
+                const errorElement = formGroup.querySelector('.form-error');
+                errorElement.classList.remove('show');
+            });
+        });
+
+        // ==========================================
+        // 6. Smooth Scrolling for Navigation Links
+        // ==========================================
+        /* This section provides smooth scrolling when clicking navigation links */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                
+                // Don't prevent default for modal close button
+                if (href !== '#') {
+                    const target = document.querySelector(href);
+                    
+                    if (target) {
+                        e.preventDefault();
+                        
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // ==========================================
+        // 7. Responsive Design Helper
+        // ==========================================
+        /* Log when page loads to confirm JavaScript is working */
+        window.addEventListener('load', function() {
+            console.log('Lovely Professional University website loaded successfully!');
+        });
+
+    </script>
+</body>
+</html>
